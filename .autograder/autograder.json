@@ -1,0 +1,250 @@
+[
+  {
+    "name": "convert_temperature_celsius_to_fahrenheit",
+    "docstring": "Converts Celsius to Fahrenheit correctly",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "convert_temperature_fahrenheit_to_celsius",
+    "docstring": "Converts Fahrenheit to Celsius correctly",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "get_temperature_value_basic_case",
+    "docstring": "Extracts the numeric value from a Celsius temperature",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "get_temperature_value_fahrenheit_case",
+    "docstring": "Extracts the numeric value from a Fahrenheit temperature",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "get_temperature_scale_celsius_case",
+    "docstring": "Extracts the scale from a Celsius temperature",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "get_temperature_scale_fahrenheit_case",
+    "docstring": "Extracts the scale from a Fahrenheit temperature",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "is_valid_temperature_above_absolute_zero",
+    "docstring": "Checks if a temperature above absolute zero is valid",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "is_valid_temperature_below_absolute_zero",
+    "docstring": "Checks if a temperature below absolute zero is invalid",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "tuple_to_temperature_valid_celsius",
+    "docstring": "Converts valid tuples into Temperature enums",
+    "timeout": 10,
+    "points": 2,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "tuple_to_temperature_invalid_scale",
+    "docstring": "Returns an error for invalid temperature scales",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "import_a_week_of_temperatures_valid_input",
+    "docstring": "Converts a valid array of tuples into an array of Temperature enums",
+    "timeout": 10,
+    "points": 2,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "import_a_week_of_temperatures_invalid_input",
+    "docstring": "Returns an error for invalid input scales in the array",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "classify_weather_all_conditions_celsius",
+    "docstring": "Weather classification works for all conditions celsius",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "classify_weather_all_conditions_fahrenheit",
+    "docstring": "Weather classification works for all conditions fahrenheit",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "calculate_average_all_conditions",
+    "docstring": "Calculate average function works in the basic case",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "calculate_average_empty_array",
+    "docstring": "`calculate_average` returns None when passed an empty array",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "find_min_max_in_c_all_conditions",
+    "docstring": "`find_min_max_in_c` find min and max temperatures in Celsius",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "find_min_max_in_c_fahrenheit_inputs",
+    "docstring": "`find_min_max_in_c` works with Fahrenheit inputs and outputs in Celsius.",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "find_min_max_in_c_empty_array",
+    "docstring": "`find_min_max_c` returns None on empty array",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "detect_heat_wave_true_case",
+    "docstring": "`detect_heat_wave` returns true for 3+ consecutive hot days",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "detect_heat_wave_false_case",
+    "docstring": "`detect_heat_wave` returns false when there are no 3+ consecutive hot days",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "detect_cold_snap_true_case",
+    "docstring": "`detect_cold_snap` returns true for 3+ consecutive freezing days",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "detect_cold_snap_false_case",
+    "docstring": "`detect_cold_snap` returns false when there are no 3+ consecutive freezing days",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "analyze_trend_rising",
+    "docstring": "`analyze_trend` returns \"Rising\" when the second half average is significantly higher",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "analyze_trend_falling",
+    "docstring": "`analyze_trend` returns \"Falling\" when the second half average is significantly lower",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "analyze_trend_stable",
+    "docstring": "`analyze_trend` returns \"Stable\" when the averages are close",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "analyze_trend_odd_length",
+    "docstring": "`analyze_trend` handles odd-length arrays by excluding the middle value",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": null,
+    "manifest_path": null
+  },
+  {
+    "name": "COMMIT_COUNT_1",
+    "docstring": "Ensures at least 5 commits.",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": 5,
+    "manifest_path": null
+  },
+  {
+    "name": "COMMIT_COUNT_2",
+    "docstring": "Ensures at least 10 commits.",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": 10,
+    "manifest_path": null
+  },
+  {
+    "name": "COMMIT_COUNT_3",
+    "docstring": "Ensures at least 15 commits.",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": 15,
+    "manifest_path": null
+  },
+  {
+    "name": "COMMIT_COUNT_4",
+    "docstring": "Ensures at least 20 commits.",
+    "timeout": 10,
+    "points": 1,
+    "min_commits": 20,
+    "manifest_path": null
+  }
+]

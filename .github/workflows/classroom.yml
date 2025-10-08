@@ -1,0 +1,371 @@
+name: Autograding Tests
+on: [push, repository_dispatch]
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy,rustfmt
+
+      - name: convert_temperature_celsius_to_fahrenheit
+        id: convert-temperature-celsius-to-fahrenheit
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "convert_temperature_celsius_to_fahrenheit"
+          setup-command: ""
+          command: "cargo test convert_temperature_celsius_to_fahrenheit"
+          timeout: 10
+          max-score: 1
+
+      - name: convert_temperature_fahrenheit_to_celsius
+        id: convert-temperature-fahrenheit-to-celsius
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "convert_temperature_fahrenheit_to_celsius"
+          setup-command: ""
+          command: "cargo test convert_temperature_fahrenheit_to_celsius"
+          timeout: 10
+          max-score: 1
+
+      - name: get_temperature_value_basic_case
+        id: get-temperature-value-basic-case
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "get_temperature_value_basic_case"
+          setup-command: ""
+          command: "cargo test get_temperature_value_basic_case"
+          timeout: 10
+          max-score: 1
+
+      - name: get_temperature_value_fahrenheit_case
+        id: get-temperature-value-fahrenheit-case
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "get_temperature_value_fahrenheit_case"
+          setup-command: ""
+          command: "cargo test get_temperature_value_fahrenheit_case"
+          timeout: 10
+          max-score: 1
+
+      - name: get_temperature_scale_celsius_case
+        id: get-temperature-scale-celsius-case
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "get_temperature_scale_celsius_case"
+          setup-command: ""
+          command: "cargo test get_temperature_scale_celsius_case"
+          timeout: 10
+          max-score: 1
+
+      - name: get_temperature_scale_fahrenheit_case
+        id: get-temperature-scale-fahrenheit-case
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "get_temperature_scale_fahrenheit_case"
+          setup-command: ""
+          command: "cargo test get_temperature_scale_fahrenheit_case"
+          timeout: 10
+          max-score: 1
+
+      - name: is_valid_temperature_above_absolute_zero
+        id: is-valid-temperature-above-absolute-zero
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "is_valid_temperature_above_absolute_zero"
+          setup-command: ""
+          command: "cargo test is_valid_temperature_above_absolute_zero"
+          timeout: 10
+          max-score: 1
+
+      - name: is_valid_temperature_below_absolute_zero
+        id: is-valid-temperature-below-absolute-zero
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "is_valid_temperature_below_absolute_zero"
+          setup-command: ""
+          command: "cargo test is_valid_temperature_below_absolute_zero"
+          timeout: 10
+          max-score: 1
+
+      - name: tuple_to_temperature_valid_celsius
+        id: tuple-to-temperature-valid-celsius
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "tuple_to_temperature_valid_celsius"
+          setup-command: ""
+          command: "cargo test tuple_to_temperature_valid_celsius"
+          timeout: 10
+          max-score: 2
+
+      - name: tuple_to_temperature_invalid_scale
+        id: tuple-to-temperature-invalid-scale
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "tuple_to_temperature_invalid_scale"
+          setup-command: ""
+          command: "cargo test tuple_to_temperature_invalid_scale"
+          timeout: 10
+          max-score: 1
+
+      - name: import_a_week_of_temperatures_valid_input
+        id: import-a-week-of-temperatures-valid-input
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "import_a_week_of_temperatures_valid_input"
+          setup-command: ""
+          command: "cargo test import_a_week_of_temperatures_valid_input"
+          timeout: 10
+          max-score: 2
+
+      - name: import_a_week_of_temperatures_invalid_input
+        id: import-a-week-of-temperatures-invalid-input
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "import_a_week_of_temperatures_invalid_input"
+          setup-command: ""
+          command: "cargo test import_a_week_of_temperatures_invalid_input"
+          timeout: 10
+          max-score: 1
+
+      - name: classify_weather_all_conditions_celsius
+        id: classify-weather-all-conditions-celsius
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "classify_weather_all_conditions_celsius"
+          setup-command: ""
+          command: "cargo test classify_weather_all_conditions_celsius"
+          timeout: 10
+          max-score: 1
+
+      - name: classify_weather_all_conditions_fahrenheit
+        id: classify-weather-all-conditions-fahrenheit
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "classify_weather_all_conditions_fahrenheit"
+          setup-command: ""
+          command: "cargo test classify_weather_all_conditions_fahrenheit"
+          timeout: 10
+          max-score: 1
+
+      - name: calculate_average_all_conditions
+        id: calculate-average-all-conditions
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "calculate_average_all_conditions"
+          setup-command: ""
+          command: "cargo test calculate_average_all_conditions"
+          timeout: 10
+          max-score: 1
+
+      - name: calculate_average_empty_array
+        id: calculate-average-empty-array
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "calculate_average_empty_array"
+          setup-command: ""
+          command: "cargo test calculate_average_empty_array"
+          timeout: 10
+          max-score: 1
+
+      - name: find_min_max_in_c_all_conditions
+        id: find-min-max-in-c-all-conditions
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "find_min_max_in_c_all_conditions"
+          setup-command: ""
+          command: "cargo test find_min_max_in_c_all_conditions"
+          timeout: 10
+          max-score: 1
+
+      - name: find_min_max_in_c_fahrenheit_inputs
+        id: find-min-max-in-c-fahrenheit-inputs
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "find_min_max_in_c_fahrenheit_inputs"
+          setup-command: ""
+          command: "cargo test find_min_max_in_c_fahrenheit_inputs"
+          timeout: 10
+          max-score: 1
+
+      - name: find_min_max_in_c_empty_array
+        id: find-min-max-in-c-empty-array
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "find_min_max_in_c_empty_array"
+          setup-command: ""
+          command: "cargo test find_min_max_in_c_empty_array"
+          timeout: 10
+          max-score: 1
+
+      - name: detect_heat_wave_true_case
+        id: detect-heat-wave-true-case
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "detect_heat_wave_true_case"
+          setup-command: ""
+          command: "cargo test detect_heat_wave_true_case"
+          timeout: 10
+          max-score: 1
+
+      - name: detect_heat_wave_false_case
+        id: detect-heat-wave-false-case
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "detect_heat_wave_false_case"
+          setup-command: ""
+          command: "cargo test detect_heat_wave_false_case"
+          timeout: 10
+          max-score: 1
+
+      - name: detect_cold_snap_true_case
+        id: detect-cold-snap-true-case
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "detect_cold_snap_true_case"
+          setup-command: ""
+          command: "cargo test detect_cold_snap_true_case"
+          timeout: 10
+          max-score: 1
+
+      - name: detect_cold_snap_false_case
+        id: detect-cold-snap-false-case
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "detect_cold_snap_false_case"
+          setup-command: ""
+          command: "cargo test detect_cold_snap_false_case"
+          timeout: 10
+          max-score: 1
+
+      - name: analyze_trend_rising
+        id: analyze-trend-rising
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "analyze_trend_rising"
+          setup-command: ""
+          command: "cargo test analyze_trend_rising"
+          timeout: 10
+          max-score: 1
+
+      - name: analyze_trend_falling
+        id: analyze-trend-falling
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "analyze_trend_falling"
+          setup-command: ""
+          command: "cargo test analyze_trend_falling"
+          timeout: 10
+          max-score: 1
+
+      - name: analyze_trend_stable
+        id: analyze-trend-stable
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "analyze_trend_stable"
+          setup-command: ""
+          command: "cargo test analyze_trend_stable"
+          timeout: 10
+          max-score: 1
+
+      - name: analyze_trend_odd_length
+        id: analyze-trend-odd-length
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "analyze_trend_odd_length"
+          setup-command: ""
+          command: "cargo test analyze_trend_odd_length"
+          timeout: 10
+          max-score: 1
+
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: COMMIT_COUNT_1
+        id: commit-count-1
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "COMMIT_COUNT_1"
+          setup-command: ""
+          command: "bash ./.autograder/commit_count_1.sh"
+          timeout: 10
+          max-score: 1
+
+      - name: COMMIT_COUNT_2
+        id: commit-count-2
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "COMMIT_COUNT_2"
+          setup-command: ""
+          command: "bash ./.autograder/commit_count_2.sh"
+          timeout: 10
+          max-score: 1
+
+      - name: COMMIT_COUNT_3
+        id: commit-count-3
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "COMMIT_COUNT_3"
+          setup-command: ""
+          command: "bash ./.autograder/commit_count_3.sh"
+          timeout: 10
+          max-score: 1
+
+      - name: COMMIT_COUNT_4
+        id: commit-count-4
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "COMMIT_COUNT_4"
+          setup-command: ""
+          command: "bash ./.autograder/commit_count_4.sh"
+          timeout: 10
+          max-score: 1
+
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          CONVERT-TEMPERATURE-CELSIUS-TO-FAHRENHEIT_RESULTS: "${{steps.convert-temperature-celsius-to-fahrenheit.outputs.result}}"
+          CONVERT-TEMPERATURE-FAHRENHEIT-TO-CELSIUS_RESULTS: "${{steps.convert-temperature-fahrenheit-to-celsius.outputs.result}}"
+          GET-TEMPERATURE-VALUE-BASIC-CASE_RESULTS: "${{steps.get-temperature-value-basic-case.outputs.result}}"
+          GET-TEMPERATURE-VALUE-FAHRENHEIT-CASE_RESULTS: "${{steps.get-temperature-value-fahrenheit-case.outputs.result}}"
+          GET-TEMPERATURE-SCALE-CELSIUS-CASE_RESULTS: "${{steps.get-temperature-scale-celsius-case.outputs.result}}"
+          GET-TEMPERATURE-SCALE-FAHRENHEIT-CASE_RESULTS: "${{steps.get-temperature-scale-fahrenheit-case.outputs.result}}"
+          IS-VALID-TEMPERATURE-ABOVE-ABSOLUTE-ZERO_RESULTS: "${{steps.is-valid-temperature-above-absolute-zero.outputs.result}}"
+          IS-VALID-TEMPERATURE-BELOW-ABSOLUTE-ZERO_RESULTS: "${{steps.is-valid-temperature-below-absolute-zero.outputs.result}}"
+          TUPLE-TO-TEMPERATURE-VALID-CELSIUS_RESULTS: "${{steps.tuple-to-temperature-valid-celsius.outputs.result}}"
+          TUPLE-TO-TEMPERATURE-INVALID-SCALE_RESULTS: "${{steps.tuple-to-temperature-invalid-scale.outputs.result}}"
+          IMPORT-A-WEEK-OF-TEMPERATURES-VALID-INPUT_RESULTS: "${{steps.import-a-week-of-temperatures-valid-input.outputs.result}}"
+          IMPORT-A-WEEK-OF-TEMPERATURES-INVALID-INPUT_RESULTS: "${{steps.import-a-week-of-temperatures-invalid-input.outputs.result}}"
+          CLASSIFY-WEATHER-ALL-CONDITIONS-CELSIUS_RESULTS: "${{steps.classify-weather-all-conditions-celsius.outputs.result}}"
+          CLASSIFY-WEATHER-ALL-CONDITIONS-FAHRENHEIT_RESULTS: "${{steps.classify-weather-all-conditions-fahrenheit.outputs.result}}"
+          CALCULATE-AVERAGE-ALL-CONDITIONS_RESULTS: "${{steps.calculate-average-all-conditions.outputs.result}}"
+          CALCULATE-AVERAGE-EMPTY-ARRAY_RESULTS: "${{steps.calculate-average-empty-array.outputs.result}}"
+          FIND-MIN-MAX-IN-C-ALL-CONDITIONS_RESULTS: "${{steps.find-min-max-in-c-all-conditions.outputs.result}}"
+          FIND-MIN-MAX-IN-C-FAHRENHEIT-INPUTS_RESULTS: "${{steps.find-min-max-in-c-fahrenheit-inputs.outputs.result}}"
+          FIND-MIN-MAX-IN-C-EMPTY-ARRAY_RESULTS: "${{steps.find-min-max-in-c-empty-array.outputs.result}}"
+          DETECT-HEAT-WAVE-TRUE-CASE_RESULTS: "${{steps.detect-heat-wave-true-case.outputs.result}}"
+          DETECT-HEAT-WAVE-FALSE-CASE_RESULTS: "${{steps.detect-heat-wave-false-case.outputs.result}}"
+          DETECT-COLD-SNAP-TRUE-CASE_RESULTS: "${{steps.detect-cold-snap-true-case.outputs.result}}"
+          DETECT-COLD-SNAP-FALSE-CASE_RESULTS: "${{steps.detect-cold-snap-false-case.outputs.result}}"
+          ANALYZE-TREND-RISING_RESULTS: "${{steps.analyze-trend-rising.outputs.result}}"
+          ANALYZE-TREND-FALLING_RESULTS: "${{steps.analyze-trend-falling.outputs.result}}"
+          ANALYZE-TREND-STABLE_RESULTS: "${{steps.analyze-trend-stable.outputs.result}}"
+          ANALYZE-TREND-ODD-LENGTH_RESULTS: "${{steps.analyze-trend-odd-length.outputs.result}}"
+          COMMIT-COUNT-1_RESULTS: "${{steps.commit-count-1.outputs.result}}"
+          COMMIT-COUNT-2_RESULTS: "${{steps.commit-count-2.outputs.result}}"
+          COMMIT-COUNT-3_RESULTS: "${{steps.commit-count-3.outputs.result}}"
+          COMMIT-COUNT-4_RESULTS: "${{steps.commit-count-4.outputs.result}}"
+        with:
+          runners: convert-temperature-celsius-to-fahrenheit,convert-temperature-fahrenheit-to-celsius,get-temperature-value-basic-case,get-temperature-value-fahrenheit-case,get-temperature-scale-celsius-case,get-temperature-scale-fahrenheit-case,is-valid-temperature-above-absolute-zero,is-valid-temperature-below-absolute-zero,tuple-to-temperature-valid-celsius,tuple-to-temperature-invalid-scale,import-a-week-of-temperatures-valid-input,import-a-week-of-temperatures-invalid-input,classify-weather-all-conditions-celsius,classify-weather-all-conditions-fahrenheit,calculate-average-all-conditions,calculate-average-empty-array,find-min-max-in-c-all-conditions,find-min-max-in-c-fahrenheit-inputs,find-min-max-in-c-empty-array,detect-heat-wave-true-case,detect-heat-wave-false-case,detect-cold-snap-true-case,detect-cold-snap-false-case,analyze-trend-rising,analyze-trend-falling,analyze-trend-stable,analyze-trend-odd-length,commit-count-1,commit-count-2,commit-count-3,commit-count-4
