@@ -2,36 +2,71 @@ use crate::q1::*;
 use crate::q2::*;
 
 pub fn detect_heat_wave(temperatures: &[Temperature]) -> bool {
-    // TODO: Return true if 3+ consecutive days classified as Hot
-    // Hint- Use pattern matching on WeatherCondition
-    // Hint - for this and the next function, you probably want to "clone" the
-    // temperatures as you loop over them to avoid compiler errors
-    // we will understand this more after the midterm!
-    // For example, your loop might start like:
-    //
-    // for temp in temperatures {
-    //    let temp_clone = temp.clone();
-    //    (... doing something with temp_clone ...)
-    unimplemented!()
+    let mut count = 0;
+    for temp in temperatures {
+        if classify_weather(temp.clone()) == WeatherCondition::Hot {
+            count += 1;
+            if count >= 3 {
+                return true;
+            }
+        } else {
+            count = 0;
+        }
+    }
+    false
 }
+
 
 pub fn detect_cold_snap(temperatures: &[Temperature]) -> bool {
-    // TODO: Return true if 3+ consecutive days classified as Freezing
-    unimplemented!()
+    let mut count = 0;
+    for temp in temperatures {
+        if classify_weather(temp.clone()) == WeatherCondition::Freezing {
+            count += 1;
+            if count >= 3 {
+                return true;
+            }
+        } else {
+            count = 0;
+        }
+    }
+    false
 }
+
 
 pub fn analyze_trend(temperatures: &[Temperature]) -> &'static str {
-    // TODO: Compare first half vs second half average (convert to Celsius for comparison)
-    // Return "Rising" if second half > first half + 1.0°C
-    // Return "Falling" if second half < first half - 1.0°C
-    // Return "Stable" otherwise
+    let len = temperatures.len();
+    if len < 2 {
+        return "Stable";
+    }
 
-    // If there are an odd number of temperature values in the array,
-    // exclude the middle value from both halves
-    // (eg if the values are [10, 12, 15, 16, 18] the first half average
-    // should be 11 and the second half should be 17)
-    unimplemented!()
+    let (first_half, second_half) = if len % 2 == 0 {
+        temperatures.split_at(len / 2)
+    } else {
+        let mid = len / 2;
+        (&temperatures[..mid], &temperatures[mid+1..])
+    };
+
+    let avg_celsius = |temps: &[Temperature]| -> f64 {
+        temps.iter()
+            .map(|t| match convert_temperature(t.clone(), TemperatureScale::Celsius) {
+                Temperature::Celsius(c) => c,
+                _ => 0.0,
+            })
+            .sum::<f64>() / temps.len() as f64
+    };
+
+    let first_avg = avg_celsius(first_half);
+    let second_avg = avg_celsius(second_half);
+
+    if second_avg > first_avg + 1.0 {
+        "Rising"
+    } else if second_avg < first_avg - 1.0 {
+        "Falling"
+    } else {
+        "Stable"
+    }
 }
+
 
 ///! Test MODULE DO NOT TOUCH
 #[cfg(test)]
