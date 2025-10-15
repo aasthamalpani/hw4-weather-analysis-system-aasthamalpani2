@@ -12,19 +12,6 @@ pub enum Temperature {
 
 
 
-pub fn convert_temperature(temp: Temperature, target_scale: TemperatureScale) -> Temperature {
-    match temp {
-        Temperature::Celsius(c) => match target_scale {
-            TemperatureScale::Celsius => Temperature::Celsius(c),
-            TemperatureScale::Fahrenheit => Temperature::Fahrenheit(c * 9.0 / 5.0 + 32.0),
-        },
-        Temperature::Fahrenheit(f) => match target_scale {
-            TemperatureScale::Fahrenheit => Temperature::Fahrenheit(f),
-            TemperatureScale::Celsius => Temperature::Celsius((f - 32.0) * 5.0 / 9.0),
-        },
-    }
-}
-
 
 pub fn get_temperature_value(temp: Temperature) -> f64 {
     match temp {
@@ -32,6 +19,9 @@ pub fn get_temperature_value(temp: Temperature) -> f64 {
         Temperature::Fahrenheit(val) => val,
     }
 }
+
+
+
 
 
 pub fn get_temperature_scale(temp: Temperature) -> TemperatureScale {
@@ -43,33 +33,39 @@ pub fn get_temperature_scale(temp: Temperature) -> TemperatureScale {
 
 
 pub fn is_valid_temperature(temp: Temperature) -> bool {
-    match convert_temperature(temp.clone(), TemperatureScale::Celsius) {
-        Temperature::Celsius(c) => c > -273.15,
-        _ => false,
+    let value = match temp {
+        Temperature::Celsius(v) => v,
+        Temperature::Fahrenheit(v) => (v - 32.0) * 5.0 / 9.0,
+    };
+    value > -273.15
+}
+
+pub fn convert_temperature(temp: Temperature, target_scale: TemperatureScale) -> Temperature {
+    match (temp, target_scale) {
+        (Temperature::Celsius(v), TemperatureScale::Fahrenheit) => Temperature::Fahrenheit(v * 9.0 / 5.0 + 32.0),
+        (Temperature::Fahrenheit(v), TemperatureScale::Celsius) => Temperature::Celsius((v - 32.0) * 5.0 / 9.0),
+        (t, _) => t,
     }
 }
 
 
 pub fn tuple_to_temperature(temp_data: &(f64, &str)) -> Result<Temperature, &'static str> {
-    let (value, scale_str) = temp_data;
-    let scale = scale_str.to_lowercase();
-
-    if ["c", "celsius"].contains(&scale.as_str()) {
-        Ok(Temperature::Celsius(*value))
-    } else if ["f", "fahrenheit"].contains(&scale.as_str()) {
-        Ok(Temperature::Fahrenheit(*value))
-    } else {
-        Err("Invalid temperature scale")
+    let &(value, scale_str) = temp_data;
+    match scale_str.to_lowercase().as_str() {
+        "c" | "celsius" => Ok(Temperature::Celsius(value)),
+        "f" | "fahrenheit" => Ok(Temperature::Fahrenheit(value)),
+        _ => Err("Invalid temperature scale"),
     }
 }
 
 
+
 pub fn import_a_week_of_temperatures(temp_data: &[(f64, &str)]) -> Result<[Temperature; 7], &'static str> {
     if temp_data.len() != 7 {
-        return Err("Expected exactly 7 temperature readings");
+        return Err("Input must contain exactly 7 temperature readings");
     }
 
-    let mut result: [Temperature; 7] = [
+    let mut temps: [Temperature; 7] = [
         Temperature::Celsius(0.0),
         Temperature::Celsius(0.0),
         Temperature::Celsius(0.0),
@@ -79,15 +75,13 @@ pub fn import_a_week_of_temperatures(temp_data: &[(f64, &str)]) -> Result<[Tempe
         Temperature::Celsius(0.0),
     ];
 
-    for (i, temp_tuple) in temp_data.iter().enumerate() {
-        match tuple_to_temperature(temp_tuple) {
-            Ok(t) => result[i] = t,
-            Err(_) => return Err("Invalid temperature data in input"),
-        }
+    for (i, entry) in temp_data.iter().enumerate() {
+        temps[i] = tuple_to_temperature(entry)?;
     }
 
-    Ok(result)
+    Ok(temps)
 }
+
 
 
 ///! Test MODULE DO NOT TOUCH
