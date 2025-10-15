@@ -21,6 +21,13 @@ pub fn get_temperature_scale(temp: Temperature) -> TemperatureScale {
         Temperature::Fahrenheit(_) => TemperatureScale::Fahrenheit,
     }
 }
+pub fn is_valid_temperature(temp: Temperature) -> bool {
+    let value = match temp {
+        Temperature::Celsius(v) => v,
+        Temperature::Fahrenheit(v) => (v - 32.0) * 5.0 / 9.0,
+    };
+    value > -273.15
+}
 
 
 
