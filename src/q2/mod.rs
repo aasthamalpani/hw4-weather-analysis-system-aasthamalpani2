@@ -30,18 +30,15 @@ pub fn calculate_average(temperatures: &[Temperature]) -> Option<Temperature> {
     if temperatures.is_empty() {
         return None;
     }
-
-    let sum: f64 = temperatures
-        .iter()
+    let sum: f64 = temperatures.iter()
         .map(|t| match convert_temperature(t.clone(), TemperatureScale::Celsius) {
-            Temperature::Celsius(c) => c,
-            _ => 0.0,
+            Temperature::Celsius(v) => v,
+            _ => unreachable!(),
         })
         .sum();
-
-    let avg = sum / temperatures.len() as f64;
-    Some(Temperature::Celsius(avg))
+    Some(Temperature::Celsius(sum / temperatures.len() as f64))
 }
+
 
 pub fn find_min_max_in_c(temperatures: &[Temperature]) -> Option<(Temperature, Temperature)> {
     if temperatures.is_empty() {
