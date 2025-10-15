@@ -50,17 +50,14 @@ pub fn convert_temperature(temp: Temperature, target_scale: TemperatureScale) ->
 
 
 pub fn tuple_to_temperature(temp_data: &(f64, &str)) -> Result<Temperature, &'static str> {
-    let (value, scale_str) = temp_data;
-    let scale = scale_str.to_lowercase();
-
-    if ["c", "celsius"].contains(&scale.as_str()) {
-        Ok(Temperature::Celsius(*value))
-    } else if ["f", "fahrenheit"].contains(&scale.as_str()) {
-        Ok(Temperature::Fahrenheit(*value))
-    } else {
-        Err("Invalid temperature scale")
+    let &(value, scale_str) = temp_data;
+    match scale_str.to_lowercase().as_str() {
+        "c" | "celsius" => Ok(Temperature::Celsius(value)),
+        "f" | "fahrenheit" => Ok(Temperature::Fahrenheit(value)),
+        _ => Err("Invalid temperature scale"),
     }
 }
+
 
 
 pub fn import_a_week_of_temperatures(temp_data: &[(f64, &str)]) -> Result<[Temperature; 7], &'static str> {
