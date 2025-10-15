@@ -45,19 +45,20 @@ pub fn find_min_max_in_c(temperatures: &[Temperature]) -> Option<(Temperature, T
         return None;
     }
 
-    let temps_c: Vec<f64> = temperatures
-        .iter()
+    let mut temps_c: Vec<f64> = temperatures.iter()
         .map(|t| match convert_temperature(t.clone(), TemperatureScale::Celsius) {
-            Temperature::Celsius(c) => c,
-            _ => 0.0,
+            Temperature::Celsius(v) => v,
+            _ => unreachable!(),
         })
         .collect();
 
-    let min = temps_c.iter().cloned().fold(f64::INFINITY, f64::min);
-    let max = temps_c.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
-
-    Some((Temperature::Celsius(min), Temperature::Celsius(max)))
+    temps_c.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    Some((
+        Temperature::Celsius(temps_c[0]),
+        Temperature::Celsius(temps_c[temps_c.len() - 1]),
+    ))
 }
+
 
 
 ///! Test MODULE DO NOT TOUCH
