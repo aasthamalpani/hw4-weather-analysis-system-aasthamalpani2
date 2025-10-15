@@ -22,12 +22,6 @@ pub fn get_temperature_value(temp: Temperature) -> f64 {
 
 
 
-pub fn get_temperature_value(temp: Temperature) -> f64 {
-    match temp {
-        Temperature::Celsius(val) => val,
-        Temperature::Fahrenheit(val) => val,
-    }
-}
 
 
 pub fn get_temperature_scale(temp: Temperature) -> TemperatureScale {
