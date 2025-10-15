@@ -10,6 +10,7 @@ pub enum WeatherCondition {
 }
 
 
+
 pub fn classify_weather(temp: Temperature) -> WeatherCondition {
     let temp_c = match convert_temperature(temp, TemperatureScale::Celsius) {
         Temperature::Celsius(c) => c,
