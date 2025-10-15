@@ -1,5 +1,5 @@
 [package]
-name = "ds210_hw3" # <- Rename per assignment
+name = "a1-hw4-weather-analysis-system-aasthamalpani"
 version = "0.1.0"
 edition = "2024"
 publish = false
