@@ -35,6 +35,14 @@ pub fn convert_temperature(temp: Temperature, target_scale: TemperatureScale) ->
         (t, _) => t,
     }
 }
+pub fn tuple_to_temperature(temp_data: &(f64, &str)) -> Result<Temperature, &'static str> {
+    let &(value, scale_str) = temp_data;
+    match scale_str.to_lowercase().as_str() {
+        "c" | "celsius" => Ok(Temperature::Celsius(value)),
+        "f" | "fahrenheit" => Ok(Temperature::Fahrenheit(value)),
+        _ => Err("Invalid temperature scale"),
+    }
+}
 
 
 
