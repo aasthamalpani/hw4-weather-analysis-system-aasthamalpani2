@@ -19,8 +19,8 @@ pub fn detect_heat_wave(temperatures: &[Temperature]) -> bool {
 
 pub fn detect_cold_snap(temperatures: &[Temperature]) -> bool {
     let mut count = 0;
-    for temp in temperatures {
-        if classify_weather(temp.clone()) == WeatherCondition::Freezing {
+    for t in temperatures {
+        if classify_weather(t.clone()) == WeatherCondition::Freezing {
             count += 1;
             if count >= 3 {
                 return true;
@@ -31,6 +31,7 @@ pub fn detect_cold_snap(temperatures: &[Temperature]) -> bool {
     }
     false
 }
+
 
 
 pub fn analyze_trend(temperatures: &[Temperature]) -> &'static str {
