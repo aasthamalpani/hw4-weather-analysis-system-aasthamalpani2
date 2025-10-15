@@ -43,6 +43,27 @@ pub fn tuple_to_temperature(temp_data: &(f64, &str)) -> Result<Temperature, &'st
         _ => Err("Invalid temperature scale"),
     }
 }
+pub fn import_a_week_of_temperatures(temp_data: &[(f64, &str)]) -> Result<[Temperature; 7], &'static str> {
+    if temp_data.len() != 7 {
+        return Err("Input must contain exactly 7 temperature readings");
+    }
+
+    let mut temps: [Temperature; 7] = [
+        Temperature::Celsius(0.0),
+        Temperature::Celsius(0.0),
+        Temperature::Celsius(0.0),
+        Temperature::Celsius(0.0),
+        Temperature::Celsius(0.0),
+        Temperature::Celsius(0.0),
+        Temperature::Celsius(0.0),
+    ];
+
+    for (i, entry) in temp_data.iter().enumerate() {
+        temps[i] = tuple_to_temperature(entry)?;
+    }
+
+    Ok(temps)
+}
 
 
 
