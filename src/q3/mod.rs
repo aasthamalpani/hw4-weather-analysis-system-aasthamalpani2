@@ -1,10 +1,9 @@
-use crate::q1::*;
-use crate::q2::*;
+use crate::q2::{classify_weather, WeatherCondition};
 
 pub fn detect_heat_wave(temperatures: &[Temperature]) -> bool {
     let mut count = 0;
-    for temp in temperatures {
-        if classify_weather(temp.clone()) == WeatherCondition::Hot {
+    for t in temperatures {
+        if classify_weather(t.clone()) == WeatherCondition::Hot {
             count += 1;
             if count >= 3 {
                 return true;
@@ -15,6 +14,7 @@ pub fn detect_heat_wave(temperatures: &[Temperature]) -> bool {
     }
     false
 }
+
 
 
 pub fn detect_cold_snap(temperatures: &[Temperature]) -> bool {
