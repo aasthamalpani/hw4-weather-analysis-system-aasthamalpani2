@@ -1,4 +1,6 @@
+use crate::q1::{Temperature, TemperatureScale, convert_temperature};
 use crate::q2::{classify_weather, WeatherCondition};
+
 
 pub fn detect_heat_wave(temperatures: &[Temperature]) -> bool {
     let mut count = 0;
