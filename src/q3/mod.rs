@@ -47,17 +47,18 @@ pub fn analyze_trend(temperatures: &[Temperature]) -> &'static str {
         (&temperatures[..mid], &temperatures[mid+1..])
     };
 
-    let avg_celsius = |temps: &[Temperature]| -> f64 {
-        temps.iter()
-            .map(|t| match convert_temperature(t.clone(), TemperatureScale::Celsius) {
-                Temperature::Celsius(c) => c,
+    let avg = |temps: &[Temperature]| {
+        let sum: f64 = temps.iter().map(|t| {
+            match convert_temperature(t.clone(), TemperatureScale::Celsius) {
+                Temperature::Celsius(v) => v,
                 _ => 0.0,
-            })
-            .sum::<f64>() / temps.len() as f64
+            }
+        }).sum();
+        sum / temps.len() as f64
     };
 
-    let first_avg = avg_celsius(first_half);
-    let second_avg = avg_celsius(second_half);
+    let first_avg = avg(first_half);
+    let second_avg = avg(second_half);
 
     if second_avg > first_avg + 1.0 {
         "Rising"
@@ -67,6 +68,7 @@ pub fn analyze_trend(temperatures: &[Temperature]) -> &'static str {
         "Stable"
     }
 }
+
 
 
 ///! Test MODULE DO NOT TOUCH
