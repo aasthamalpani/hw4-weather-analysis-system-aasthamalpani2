@@ -28,6 +28,13 @@ pub fn is_valid_temperature(temp: Temperature) -> bool {
     };
     value > -273.15
 }
+pub fn convert_temperature(temp: Temperature, target_scale: TemperatureScale) -> Temperature {
+    match (temp, target_scale) {
+        (Temperature::Celsius(v), TemperatureScale::Fahrenheit) => Temperature::Fahrenheit(v * 9.0 / 5.0 + 32.0),
+        (Temperature::Fahrenheit(v), TemperatureScale::Celsius) => Temperature::Celsius((v - 32.0) * 5.0 / 9.0),
+        (t, _) => t,
+    }
+}
 
 
 
