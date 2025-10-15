@@ -13,18 +13,13 @@ pub enum Temperature {
 
 
 
-pub fn convert_temperature(temp: Temperature, target_scale: TemperatureScale) -> Temperature {
+pub fn get_temperature_value(temp: Temperature) -> f64 {
     match temp {
-        Temperature::Celsius(c) => match target_scale {
-            TemperatureScale::Celsius => Temperature::Celsius(c),
-            TemperatureScale::Fahrenheit => Temperature::Fahrenheit(c * 9.0 / 5.0 + 32.0),
-        },
-        Temperature::Fahrenheit(f) => match target_scale {
-            TemperatureScale::Fahrenheit => Temperature::Fahrenheit(f),
-            TemperatureScale::Celsius => Temperature::Celsius((f - 32.0) * 5.0 / 9.0),
-        },
+        Temperature::Celsius(val) => val,
+        Temperature::Fahrenheit(val) => val,
     }
 }
+
 
 
 pub fn get_temperature_value(temp: Temperature) -> f64 {
