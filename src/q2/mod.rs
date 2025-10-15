@@ -11,20 +11,19 @@ pub enum WeatherCondition {
 
 
 
-pub fn classify_weather(temp: Temperature) -> WeatherCondition {
-    let temp_c = match convert_temperature(temp, TemperatureScale::Celsius) {
-        Temperature::Celsius(c) => c,
-        _ => 0.0,
-    };
+use crate::q1::{Temperature, convert_temperature, TemperatureScale};
 
+pub fn classify_weather(temp: Temperature) -> WeatherCondition {
+    let temp_c = convert_temperature(temp, TemperatureScale::Celsius);
     match temp_c {
-        c if c < 0.0 => WeatherCondition::Freezing,
-        c if c < 10.0 => WeatherCondition::Cold,
-        c if c < 20.0 => WeatherCondition::Cool,
-        c if c < 30.0 => WeatherCondition::Warm,
+        Temperature::Celsius(v) if v < 0.0 => WeatherCondition::Freezing,
+        Temperature::Celsius(v) if v < 10.0 => WeatherCondition::Cold,
+        Temperature::Celsius(v) if v < 20.0 => WeatherCondition::Cool,
+        Temperature::Celsius(v) if v < 30.0 => WeatherCondition::Warm,
         _ => WeatherCondition::Hot,
     }
 }
+
 
 
 pub fn calculate_average(temperatures: &[Temperature]) -> Option<Temperature> {
