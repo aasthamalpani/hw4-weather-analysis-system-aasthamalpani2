@@ -15,6 +15,12 @@ pub fn get_temperature_value(temp: Temperature) -> f64 {
         Temperature::Fahrenheit(val) => val,
     }
 }
+pub fn get_temperature_scale(temp: Temperature) -> TemperatureScale {
+    match temp {
+        Temperature::Celsius(_) => TemperatureScale::Celsius,
+        Temperature::Fahrenheit(_) => TemperatureScale::Fahrenheit,
+    }
+}
 
 
 
