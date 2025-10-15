@@ -33,11 +33,13 @@ pub fn get_temperature_scale(temp: Temperature) -> TemperatureScale {
 
 
 pub fn is_valid_temperature(temp: Temperature) -> bool {
-    match convert_temperature(temp.clone(), TemperatureScale::Celsius) {
-        Temperature::Celsius(c) => c > -273.15,
-        _ => false,
-    }
+    let value = match temp {
+        Temperature::Celsius(v) => v,
+        Temperature::Fahrenheit(v) => (v - 32.0) * 5.0 / 9.0,
+    };
+    value > -273.15
 }
+
 
 
 pub fn tuple_to_temperature(temp_data: &(f64, &str)) -> Result<Temperature, &'static str> {
