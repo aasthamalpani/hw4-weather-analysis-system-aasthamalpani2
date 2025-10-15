@@ -62,10 +62,10 @@ pub fn tuple_to_temperature(temp_data: &(f64, &str)) -> Result<Temperature, &'st
 
 pub fn import_a_week_of_temperatures(temp_data: &[(f64, &str)]) -> Result<[Temperature; 7], &'static str> {
     if temp_data.len() != 7 {
-        return Err("Expected exactly 7 temperature readings");
+        return Err("Input must contain exactly 7 temperature readings");
     }
 
-    let mut result: [Temperature; 7] = [
+    let mut temps: [Temperature; 7] = [
         Temperature::Celsius(0.0),
         Temperature::Celsius(0.0),
         Temperature::Celsius(0.0),
@@ -75,15 +75,13 @@ pub fn import_a_week_of_temperatures(temp_data: &[(f64, &str)]) -> Result<[Tempe
         Temperature::Celsius(0.0),
     ];
 
-    for (i, temp_tuple) in temp_data.iter().enumerate() {
-        match tuple_to_temperature(temp_tuple) {
-            Ok(t) => result[i] = t,
-            Err(_) => return Err("Invalid temperature data in input"),
-        }
+    for (i, entry) in temp_data.iter().enumerate() {
+        temps[i] = tuple_to_temperature(entry)?;
     }
 
-    Ok(result)
+    Ok(temps)
 }
+
 
 
 ///! Test MODULE DO NOT TOUCH
